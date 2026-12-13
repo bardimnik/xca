@@ -205,6 +205,8 @@ static const OSSL_PARAM *p11_key_export_types(int selection)
 	return types;
 }
 
+/* The OSSL_DISPATCH tables are terminated with { 0, NULL } rather than
+ * OSSL_DISPATCH_END, which OpenSSL 3.0 does not provide (3.1+ only). */
 static const OSSL_DISPATCH p11_keymgmt_functions[] = {
 	{ OSSL_FUNC_KEYMGMT_NEW, (void (*)(void))p11_key_new },
 	{ OSSL_FUNC_KEYMGMT_FREE, (void (*)(void))p11_key_free },
